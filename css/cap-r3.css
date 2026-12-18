@@ -1,0 +1,44 @@
+/* Result 3: the inherited gold, the gold rebuilt from the images, and the two samples checked by hand. */
+.cc-r3 .cc-vista { padding: clamp(12px, 1.8vw, 26px) clamp(12px, 2vw, 30px) clamp(12px, 1.6vw, 22px); }
+
+.r3-passos { list-style: none; margin: 0 0 clamp(8px, 1.2vw, 16px); padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; }
+.r3-passo {
+  display: inline-flex; align-items: center; gap: 0.5em; font: inherit; font-size: clamp(0.8rem, 0.25vw + 0.74rem, 0.98rem); line-height: 1;
+  padding: 0.45em 0.95em 0.45em 0.5em; border: 1px solid var(--regua); border-radius: 999px; background: rgba(255, 251, 233, 0.5); color: var(--sepia); cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.r3-passo b { display: inline-grid; place-items: center; width: 1.55em; height: 1.55em; border-radius: 50%; border: 1px solid var(--regua); font-size: 0.86em; font-variant-numeric: lining-nums; }
+.r3-passo:hover { color: var(--nanquim); border-color: rgba(var(--tinta-rgb), 0.55); }
+.r3-passo.feito { color: var(--nanquim); border-color: rgba(var(--verde-rgb), 0.6); }
+.r3-passo.feito b { background: var(--verde); border-color: var(--verde); color: #fff; }
+.r3-passo.on { background: var(--nanquim); border-color: var(--nanquim); color: var(--papel); }
+.r3-passo.on b { border-color: rgba(var(--papel-rgb), 0.7); }
+
+.r3-palco { position: relative; padding-top: 22px; }
+.r3-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.r3-svg text { font-family: var(--serif); }
+.r3-esquema { position: absolute; right: 0; top: 0; }
+.r3-hdr { fill: var(--vermelho); font-weight: 650; font-variant: small-caps; letter-spacing: 0.06em; }
+.r3-hdr-ok { fill: var(--verde-escuro); }
+.r3-cx { transition: stroke 0.3s; }
+.r3-ent { outline: none; }
+.r3-ent-instr, .r3-ent-rotulo, .r3-ent-errado { cursor: help; }
+.r3-ent:focus-visible > rect:nth-child(2) { stroke: var(--vermelho); stroke-width: 2; }
+.r3-anot { fill: var(--nanquim); font-weight: 600; }
+.r3-cnt { fill: var(--sepia); font-variant-numeric: lining-nums tabular-nums; }
+.r3-big { font-weight: 600; font-variant-numeric: lining-nums; }
+.r3-rot { fill: var(--nanquim); }
+.r3-sub { fill: var(--sepia); font-style: italic; }
+
+.r3-numeros { list-style: none; margin: clamp(14px, 2vw, 24px) 0 0; padding: clamp(10px, 1.4vw, 16px) 0 0; border-top: 1px dashed var(--regua); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 36px); }
+.r3-n-linha { display: grid; grid-template-rows: auto 1fr; gap: 0.2em; padding: 4px 8px 6px; line-height: 1.22; font-size: clamp(0.92rem, 0.3vw + 0.84rem, 1.18rem); }
+.r3-n { font-weight: 600; font-size: clamp(2rem, 2.2vw + 0.7rem, 3.6rem); line-height: 1; }
+.r3-n1 { color: var(--nanquim); }
+.r3-n2 { color: var(--azul-escuro); }
+.r3-n3 { color: var(--verde-escuro); }
+@media (max-width: 760px) {
+  .r3-numeros { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .r3-n-linha { grid-template-columns: minmax(0, 6.2rem) minmax(0, 1fr); grid-template-rows: none; align-items: center; column-gap: 12px; padding: 6px 4px; }
+  .r3-numeros li + li { border-top: 1px dashed var(--regua); }
+  .r3-n { font-size: 2rem; }
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Brazil: A Local Cost-versus-Accuracy Benchmark of Open OCR Engines on Brazilian Documents</title>
+<meta name="description" content="Reading Brazil scores 14 open OCR engines on Brazilian forms, identity documents, clean prose and degraded scans, on one consumer machine. No class of engine wins outright, and engine choice should follow the document type.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reading Brazil: A Local Cost-versus-Accuracy Benchmark of Open OCR Engines on Brazilian Documents">
+<meta property="og:description" content="No class of engine wins outright. Engine choice should follow the document type. 14 open OCR engines on Brazilian documents (ENIAC 2026).">
+<meta property="og:url" content="https://reading-brazil.github.io/">
+<meta property="og:image" content="https://reading-brazil.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<link rel="icon" href="favicon-32.png?v=1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<meta name="theme-color" content="#162044">
+<link rel="preload" href="fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo" data-t="pular">Skip to content</a>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Reading Brazil">
+    <img src="assets/logos/marca.png" alt="" width="34" height="34">
+    <span>Reading Brazil</span>
+  </a>
+  <nav aria-label="Sections" data-ta="nav-rotulo">
+    <a href="#inicio" data-t="nav-inicio">Overview</a>
+    <a href="#resumo" data-t="nav-resumo">Abstract</a>
+    <a href="#resultados" data-t="nav-resultados">Results</a>
+    <a href="#video" data-t="nav-video">Video</a>
+    <a href="#citar" data-t="nav-citar">BibTeX</a>
+  </nav>
+  <div class="linguas" role="group" aria-label="Language" data-ta="linguas-rotulo">
+    <span class="linguas-ic" data-icone="globe" aria-hidden="true"></span>
+    <button type="button" data-lingua="en" aria-pressed="true" title="English" lang="en">EN</button>
+    <button type="button" data-lingua="pt" aria-pressed="false" title="Português" lang="pt-BR">PT</button>
+    <button type="button" data-lingua="es" aria-pressed="false" title="Español" lang="es">ES</button>
+  </div>
+  <a class="botao botao-cheio botao-topo" href="assets/paper/readingbrazil.pdf" data-icone="file-text"><span data-t="botao-artigo">Paper</span></a>
+</header>
+
+<main id="conteudo">
+
+<section class="abertura" id="inicio" aria-labelledby="titulo-principal">
+  <div class="abertura-texto">
+    <p class="sobretitulo"><span data-t="sobretitulo">ENIAC 2026, Undergraduate Track</span></p>
+    <h1 id="titulo-principal">Reading Brazil: A Local Cost-versus-Accuracy Benchmark of Open OCR Engines on Brazilian&nbsp;Documents</h1>
+    <p class="lema" data-t="lema">No class of engine wins outright. Engine choice should follow the document type.</p>
+    <ul class="autores" aria-label="Authors" data-ta="autores-rotulo">
+      <li><a href="https://kapelinski.dev">Cristhian Kapelinski</a><sup>1</sup><a class="orcid" href="https://orcid.org/0009-0005-5750-022X" aria-label="ORCID, Cristhian Kapelinski" data-icone="orcid"></a></li>
+      <li><span>Aline Lunkes</span><sup>1</sup><a class="orcid" href="https://orcid.org/0000-0002-1846-4853" aria-label="ORCID, Aline Lunkes" data-icone="orcid"></a></li>
+      <li><span>Daniel Welfer</span><sup>2</sup><a class="orcid" href="https://orcid.org/0000-0003-1560-423X" aria-label="ORCID, Daniel Welfer" data-icone="orcid"></a></li>
+      <li><span>Dionatan Schmidt</span><sup>1</sup><a class="orcid" href="https://orcid.org/0009-0006-1453-6860" aria-label="ORCID, Dionatan Schmidt" data-icone="orcid"></a></li>
+      <li><span>Beatriz Machado</span><sup>1</sup><a class="orcid" href="https://orcid.org/0009-0002-2750-0323" aria-label="ORCID, Beatriz Machado" data-icone="orcid"></a></li>
+      <li><a href="https://diegokreutz.github.io/">Diego Kreutz</a><sup>1</sup><a class="orcid" href="https://orcid.org/0000-0003-0830-0238" aria-label="ORCID, Diego Kreutz" data-icone="orcid"></a></li>
+    </ul>
+    <p class="afiliacao">
+      <span class="afil"><sup>1</sup><img src="assets/logos/unipampa.png" alt="" width="22" height="22"><span data-t="afiliacao-1">AI Horizon Labs, Federal University of Pampa (UNIPAMPA)</span></span>
+      <span class="afil"><sup>2</sup><span data-t="afiliacao-2">Federal University of Santa Maria (UFSM)</span></span>
+    </p>
+    <div class="acoes">
+      <a class="botao botao-cheio" href="assets/paper/readingbrazil.pdf" data-icone="file-text"><span data-t="botao-artigo">Paper</span></a>
+      <a class="botao" href="https://doi.org/10.5753/eniac.2026.31378" data-icone="book-open"><span>DOI</span></a>
+      <a class="botao" href="https://github.com/CristhianKapelinski/ocr-ptbr-benchmark" data-icone="code-xml"><span data-t="botao-codigo">Code</span></a>
+      <a class="botao" href="#video" data-icone="play"><span data-t="botao-video">Video</span></a>
+      <a class="botao" href="#citar" data-icone="quote"><span>BibTeX</span></a>
+    </div>
+  </div>
+  <figure class="figura-cap figura-abertura" id="fig-abertura" data-cap="abertura"></figure>
+</section>
+
+<section class="secao secao-video" id="video" aria-labelledby="t-video" data-linguas="" hidden>
+  <h2 id="t-video" data-t="video-titulo">The paper in one minute.</h2>
+  <div class="moldura-video">
+    <video id="filme" controls preload="metadata" playsinline>
+      <source src="" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="">
+    </video>
+  </div>
+</section>
+
+<section class="secao resumo" id="resumo" aria-labelledby="t-resumo">
+  <h2 id="t-resumo"><span data-t="resumo-titulo">Abstract</span></h2>
+  <p data-t="resumo">Privacy rules push Brazilian institutions to read their forms and identity documents on their own hardware. No published benchmark tells them which open OCR engine does that well at the lowest cost: existing ones are English, Chinese, or non-Brazilian Portuguese, and none measures the cost of running locally. We pair a Brazilian-Portuguese accuracy measurement with a cost measurement on one consumer machine, scoring 14 open engines on forms, identity documents, clean prose, and degraded scans. No class of engine wins outright. Only two hold up on all four document types: the OCR engine Surya and the vision-language model Qwen2.5-VL. On identity photos the divide is old engines against recent ones, not OCR engines against vision-language models, and Surya recovers 0.921 of the fields, more than any vision-language model. Engine choice should follow the document type. We also rebuild the forms ground truth from the images and validate it by hand, finding no error in 250 sampled fields.</p>
+</section>
+
+<section class="secao resultados" id="resultados" aria-labelledby="t-resultados">
+  <h2 id="t-resultados" data-t="resultados-titulo">Results</h2>
+  <article class="resultado" aria-labelledby="t-r1">
+    <div class="resultado-texto">
+      <h3 id="t-r1" data-t="r1-titulo">On identity photos, the divide is old engines against recent ones.</h3>
+      <p data-t="r1-p">Surya recovers 0.921 of the identity fields, more than any vision-language model, and the best of them, DeepSeek-OCR, reaches 0.864. The collapse sits in the legacy classical engines, EasyOCR at 0.486 and Tesseract at 0.24. On the forms, Qwen2.5-VL leads with 0.97, and Surya and GLM-OCR follow with 0.965. Median time per identity page runs from 0.17&nbsp;s for Tesseract to 19.8&nbsp;s for dots.ocr.</p>
+    </div>
+    <figure class="figura-cap" id="fig-r1" data-cap="r1"></figure>
+  </article>
+  <article class="resultado" aria-labelledby="t-r2">
+    <div class="resultado-texto">
+      <h3 id="t-r2" data-t="r2-titulo">On degraded scans, impulse noise is the sharpest divide.</h3>
+      <p data-t="r2-p">Impulse noise breaks every classical pipeline, from Tesseract at 0.8 NED up to RapidOCR at 70.2, while every recent engine stays at 89.6 or above. Rotation splits the classical ones, as Tesseract (48.2), EasyOCR (54.1) and docTR (49.3) fail while RapidOCR (84.2) and PaddleOCR (79.1) hold. Qwen2.5-VL and Surya stay high on both, and Qwen2.5-VL is the highest on the whole set at 97.53.</p>
+    </div>
+    <figure class="figura-cap" id="fig-r2" data-cap="r2"></figure>
+  </article>
+  <article class="resultado" aria-labelledby="t-r3">
+    <div class="resultado-texto">
+      <h3 id="t-r3" data-t="r3-titulo">The rebuilt forms gold holds up under review.</h3>
+      <p data-t="r3-p">The source benchmark&rsquo;s key-value gold turned out to be contaminated. About a fifth of its field values are printed checkbox instructions, and a CPF the gold records as 674... reads 574... in the document. We rebuilt it from the images, and two annotators each compared a random sample of 250 of the 1,428 scored fields against them. Neither found an error, which puts the field-level accuracy at 1.00 (Wilson 95% interval [0.985, 1.000]).</p>
+    </div>
+    <figure class="figura-cap" id="fig-r3" data-cap="r3"></figure>
+  </article>
+</section>
+
+<section class="secao citar" id="citar" aria-labelledby="t-citar">
+  <h2 id="t-citar" data-t="citar-titulo">Cite</h2>
+  <div class="bibtex">
+    <button type="button" class="botao copiar" id="copiar" data-icone="copy"><span data-t="copiar">Copy BibTeX</span></button>
+    <pre><code id="bibtex-texto"></code></pre>
+  </div>
+  <div class="relacionados">
+    <h3 data-t="relacionados-titulo">More from the same authors</h3>
+    <ul id="lista-relacionados"></ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <p data-t="rodape-1"><strong>Notes.</strong> All inference runs on one reference machine with an AMD Ryzen 7 9700X, 64&nbsp;GB of RAM and a single 16&nbsp;GB NVIDIA GeForce RTX 5080, under the vLLM runtime with greedy decoding. The cost is the median per-page processing time, with the classical pipelines timed on the CPU and the vision-language engines on the GPU. The forms and identity samples hold 50 documents each. Every number on this page comes from the paper, which is released under CC BY 4.0.</p>
+  <p data-t="rodape-2">Code and data at <a href="https://github.com/CristhianKapelinski/ocr-ptbr-benchmark">github.com/CristhianKapelinski/ocr-ptbr-benchmark</a>.</p>
+</footer>
+
+<script src="js/fatos.js"></script>
+<script src="js/icones.js"></script>
+<script src="js/textos.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

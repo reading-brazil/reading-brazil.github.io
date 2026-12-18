@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview card (1200x630), rendered into og.png</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 700px 1fr; }
+  .cartao-texto { padding: 50px 0 40px 62px; display: flex; flex-direction: column; justify-content: center; gap: 14px; position: relative; z-index: 2; }
+  .cartao-texto .sobretitulo { margin: 0; text-align: left; font-size: 17px; }
+  .cartao-texto h1 { font-size: 40px; text-align: left; margin: 0; max-width: none; line-height: 1.1; }
+  .cartao-texto .lema { margin: 4px 0 0; text-align: left; font-size: 23px; color: var(--nanquim); max-width: 600px; }
+  .cartao-texto .lema::before, .cartao-texto .lema::after { display: none; }
+  .cartao-texto .lema em { color: var(--vermelho); }
+  .cartao-autores { margin: 8px 0 0; font-size: 18px; color: var(--sepia); max-width: 600px; line-height: 1.3; }
+  .cartao-marca { display: flex; align-items: center; gap: 10px; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; font-size: 20px; }
+  .cartao-marca img { border-radius: 8px; }
+  .moldura { position: absolute; inset: 14px; border: 1px solid var(--regua); outline: 1px solid var(--regua); outline-offset: -6px; pointer-events: none; z-index: 3; }
+  .banda { position: absolute; left: 14px; right: 14px; top: 14px; height: 170px; background: var(--guilhoche) 0 0 / 96px 36px repeat; opacity: 0.1; z-index: 0; -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); }
+  .palco-og { position: relative; }
+  #quadro { position: absolute; left: 0; top: 48px; width: 530px; height: 491px; }
+  #quadro text { font-family: var(--serif); }
+</style>
+</head>
+<body>
+<div class="banda"></div>
+<div class="moldura"></div>
+<div class="cartao-texto">
+  <p class="sobretitulo">ENIAC 2026 &middot; Undergraduate Track</p>
+  <h1>Reading Brazil: A Local Cost-versus-Accuracy Benchmark of Open OCR Engines on Brazilian&nbsp;Documents</h1>
+  <p class="lema">No class of engine wins outright.<br><em>Engine choice should follow the document type.</em></p>
+  <p class="cartao-autores">Cristhian Kapelinski, Aline Lunkes, Daniel Welfer, Dionatan Schmidt, Beatriz Machado, Diego Kreutz</p>
+  <p class="cartao-marca"><img src="assets/logos/marca.png" alt="" width="34" height="34"> Reading Brazil</p>
+</div>
+<div class="palco-og">
+  <svg id="quadro" viewBox="0 0 540 500" preserveAspectRatio="xMinYMin meet" role="presentation"></svg>
+</div>
+<script src="js/fatos.js"></script>
+<script type="module">
+  // the opening figure frozen at its last frame: four sheets, one thread per engine, the two that hold up lit
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, pai) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (pai) pai.appendChild(e); return e; };
+  const T = '22, 32, 68', AZ = '37, 64, 166', LA = '184, 82, 15';
+  const ENG = window.FATOS.engines;
+  const DOCS = ['forms', 'ids', 'rib', 'hyb'];
+  const RANGO = { forms: [0.75, 1.0], ids: [0.2, 1.0], rib: [80, 100], hyb: [70, 100] };
+  const xs = [66, 168, 270, 372], yTop = 170, yBot = 450;
+  const svg = document.getElementById('quadro');
+  const yDe = (d, v) => yBot - ((v - RANGO[d][0]) / (RANGO[d][1] - RANGO[d][0])) * (yBot - yTop);
+  // sheets
+  DOCS.forEach((d, c) => {
+    const x = xs[c], g = el('g', { transform: `translate(${x - 44} 24)` }, svg);
+    const rot = d === 'ids' ? -3 : d === 'hyb' ? 5 : 0;
+    el('rect', { x: 3, y: 4, width: 88, height: 104, rx: 3, fill: `rgba(${T}, 0.15)`, transform: `rotate(${rot} 44 52)` }, g);
+    const f = el('g', { transform: `rotate(${rot} 44 52)` }, g);
+    el('rect', { x: 0, y: 0, width: 88, height: 104, rx: d === 'ids' ? 9 : 3, fill: 'var(--carta)', stroke: `rgba(${T}, 0.7)`, 'stroke-width': 1.3 }, f);
+    if (d === 'ids') {
+      el('rect', { x: 8, y: 14, width: 26, height: 34, rx: 2, fill: `rgba(${AZ}, 0.2)` }, f);
+      el('circle', { cx: 21, cy: 26, r: 6, fill: `rgba(${T}, 0.55)` }, f);
+      el('path', { d: 'M10 48 C10 36 32 36 32 48 Z', fill: `rgba(${T}, 0.55)` }, f);
+      [[42, 16, 40, 5, 0.75], [42, 28, 30, 3.6, 0.4], [42, 37, 36, 3.6, 0.4], [42, 46, 24, 3.6, 0.4]].forEach(([a, b, w, h, o]) => el('rect', { x: a, y: b, width: w, height: h, rx: h / 2, fill: `rgba(${T}, ${o})` }, f));
+      for (let i = 0; i < 14; i++) el('rect', { x: 8 + i * 5.6, y: 82, width: 2.8, height: 6, fill: `rgba(${T}, 0.45)` }, f);
+    } else if (d === 'forms') {
+      el('rect', { x: 8, y: 8, width: 50, height: 6, rx: 1, fill: `rgba(${T}, 0.85)` }, f);
+      for (let i = 0; i < 4; i++) { el('rect', { x: 8, y: 26 + i * 18, width: 16, height: 3.2, rx: 1.6, fill: `rgba(${T}, 0.4)` }, f); el('rect', { x: 30, y: 21 + i * 18, width: 50, height: 11, rx: 2, fill: 'rgba(255,255,255,0.7)', stroke: `rgba(${T}, 0.4)` }, f); el('path', { d: `M34 ${28 + i * 18} q3 -6 6 0 t6 0 t6 0 t6 0`, fill: 'none', stroke: `rgb(${AZ})`, 'stroke-width': 1.3 }, f); }
+    } else {
+      el('rect', { x: 8, y: 9, width: 12, height: 16, fill: `rgba(${T}, ${d === 'hyb' ? 0.6 : 0.8})` }, f);
+      for (let i = 0; i < 9; i++) el('rect', { x: i < 3 ? 26 : 8, y: 10 + i * 9.6 + (i < 3 ? 0 : 3), width: Math.min(64 - (i % 3) * 6, i < 3 ? 54 : 72), height: 3, rx: 1.5, fill: `rgba(${T}, ${d === 'hyb' && i % 3 === 1 ? 0.25 : 0.55})` }, f);
+      if (d === 'hyb') { for (let i = 0; i < 26; i++) el('rect', { x: 6 + ((i * 53) % 76), y: 4 + ((i * 37) % 94), width: 1.6, height: 1.6, fill: i % 3 ? `rgba(${T}, 0.8)` : '#fff' }, f); el('circle', { cx: 70, cy: 22, r: 7, fill: `rgba(${T}, 0.8)` }, f); }
+    }
+    el('line', { x1: x, x2: x, y1: yTop, y2: yBot, stroke: `rgba(${T}, 0.6)`, 'stroke-width': 1.6 }, svg);
+  });
+  // threads: the twelve faint, then the two that hold up
+  const ordem = [...ENG].sort((a, b) => (a.allrounder ? 1 : 0) - (b.allrounder ? 1 : 0));
+  ordem.forEach((e) => {
+    const cor = e.type === 'vlm' ? AZ : LA;
+    const pts = DOCS.map((d, c) => [xs[c], yDe(d, e[d][0])]);
+    el('path', { d: 'M' + pts.map((p) => `${p[0]} ${p[1].toFixed(1)}`).join(' L'), fill: 'none', stroke: `rgb(${cor})`, 'stroke-width': e.allrounder ? 5 : 1.7, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: e.allrounder ? 1 : 0.3 }, svg);
+    pts.forEach((p) => {
+      const r = e.allrounder ? 7 : 4.4;
+      if (e.type === 'vlm') el('circle', { cx: p[0], cy: p[1].toFixed(1), r, fill: `rgb(${cor})`, stroke: e.allrounder ? `rgb(${T})` : 'var(--carta)', 'stroke-width': e.allrounder ? 1.8 : 1, opacity: e.allrounder ? 1 : 0.4 }, svg);
+      else el('rect', { x: p[0] - r, y: (p[1] - r).toFixed(1), width: r * 2, height: r * 2, fill: `rgb(${cor})`, stroke: e.allrounder ? `rgb(${T})` : 'var(--carta)', 'stroke-width': e.allrounder ? 1.8 : 1, opacity: e.allrounder ? 1 : 0.4 }, svg);
+    });
+  });
+  const fim = (nome, d, cor, dy) => {
+    const e = ENG.find((x) => x.name === nome);
+    const t = el('text', { x: xs[3] + 18, y: yDe(d, e[d][0]) + dy, 'font-size': 22, 'font-weight': 650, fill: cor }, svg);
+    t.textContent = nome;
+  };
+  fim('Qwen2.5-VL', 'hyb', 'var(--azul-escuro)', 2);
+  fim('Surya', 'hyb', 'var(--laranja-escuro)', 12);
+</script>
+</body>
+</html>

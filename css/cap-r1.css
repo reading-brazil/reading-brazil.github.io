@@ -1,0 +1,29 @@
+/* Result 1: cost against accuracy, forms and identity documents. */
+.cc-r1 .cc-vista { padding: clamp(12px, 1.8vw, 26px) clamp(12px, 2vw, 30px) clamp(12px, 1.6vw, 22px); }
+
+.r1-cab { display: flex; justify-content: center; margin-bottom: clamp(8px, 1.2vw, 16px); }
+.r1-abas { display: inline-flex; padding: 3px; border: 1px solid var(--regua); border-radius: 999px; background: rgba(255, 251, 233, 0.5); }
+.r1-aba { font: inherit; font-size: clamp(0.82rem, 0.3vw + 0.74rem, 1rem); line-height: 1; padding: 0.55em 1em; border: 0; border-radius: 999px; background: transparent; color: var(--sepia); cursor: pointer; white-space: nowrap; }
+.r1-aba small { font-size: 0.82em; opacity: 0.8; }
+.r1-aba:hover { color: var(--nanquim); }
+.r1-aba.on { background: var(--nanquim); color: var(--papel); }
+
+.r1-quadro { position: relative; }
+.r1-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.r1-svg text { font-family: var(--serif); }
+.r1-moldura { fill: rgba(255, 251, 233, 0.45); stroke: rgba(var(--tinta-rgb), 0.55); stroke-width: 1.2; }
+.r1-moldura { paint-order: fill; }
+.r1-gl { stroke: rgba(var(--tinta-rgb), 0.12); stroke-width: 1; }
+.r1-tk { fill: var(--sepia); font-variant-numeric: lining-nums tabular-nums; }
+.r1-eixo { fill: var(--sepia); font-style: italic; }
+.r1-front { fill: none; stroke: var(--nanquim); stroke-width: 1.8; stroke-dasharray: 6 5; stroke-linejoin: round; }
+
+.r1-pt { cursor: pointer; outline: none; }
+.r1-mk { stroke: var(--carta); stroke-width: 1.2; transition: stroke 0.15s, stroke-width 0.15s; }
+.r1-ar .r1-mk { stroke: var(--nanquim); stroke-width: 1.8; }
+.r1-pt:hover .r1-mk, .r1-pt.r1-foco .r1-mk, .r1-pt:focus-visible .r1-mk { stroke: var(--nanquim); stroke-width: 2.2; }
+.r1-ic { stroke-width: 1.4; }
+.r1-rot { pointer-events: none; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; paint-order: stroke; stroke: var(--papel); stroke-width: 3.4px; stroke-linejoin: round; }
+
+.r1-leg { list-style: none; margin: clamp(8px, 1.2vw, 14px) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(12px, 2vw, 26px); font-size: clamp(0.8rem, 0.25vw + 0.74rem, 0.95rem); color: var(--sepia); }
+.r1-leg li { display: inline-flex; align-items: center; gap: 0.45em; }

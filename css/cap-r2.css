@@ -1,0 +1,59 @@
+/* Result 2: a page degraded eight ways, and the 14 bars that follow it. */
+.cc-r2 .cc-vista { padding: clamp(12px, 1.8vw, 26px) clamp(12px, 2vw, 30px) clamp(12px, 1.6vw, 22px); --cn: clamp(7.6rem, 9vw, 8.6rem); --cv: 2.7rem; --gap: 10px; }
+
+.r2-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: clamp(10px, 1.4vw, 18px); }
+.r2-chip { font: inherit; font-size: clamp(0.78rem, 0.25vw + 0.72rem, 0.95rem); line-height: 1; padding: 0.5em 0.85em; border: 1px solid var(--regua); border-radius: 999px; background: rgba(255, 251, 233, 0.5); color: var(--sepia); cursor: pointer; white-space: nowrap; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.r2-chip:hover { color: var(--nanquim); border-color: rgba(var(--tinta-rgb), 0.55); }
+.r2-chip.on { background: var(--nanquim); border-color: var(--nanquim); color: var(--papel); }
+
+.r2-eixo { font-size: 0.9rem; font-style: italic; color: var(--sepia); }
+.r2-corpo { display: grid; grid-template-columns: minmax(11rem, 0.74fr) minmax(0, 1.26fr); gap: clamp(14px, 2.4vw, 36px); align-items: start; }
+.r2-pg-quadro { position: relative; padding-top: 24px; }
+.r2-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.r2-svg text { font-family: var(--serif); }
+.r2-esquema { position: absolute; right: 0; top: 0; }
+.r2-pg-nome { margin: 0.7em 0 0; text-align: center; font-weight: 600; font-size: clamp(0.9rem, 0.3vw + 0.82rem, 1.1rem); line-height: 1.2; min-height: 2.4em; }
+
+.r2-cab { position: relative; height: 3rem; }
+.r2-grade { position: relative; }
+.r2-grupo { margin: 0.55em 0 0.2em; font-weight: 600; font-variant: small-caps; letter-spacing: 0.08em; font-size: 0.86rem; color: var(--sepia); }
+.r2-grupo:first-child { margin-top: 0; }
+.r2-linha { display: grid; grid-template-columns: var(--cn) minmax(0, 1fr) var(--cv); gap: var(--gap); align-items: center; height: 1.62rem; }
+.r2-nome { display: inline-flex; align-items: center; gap: 0.4em; font-size: clamp(0.82rem, 0.25vw + 0.76rem, 0.98rem); white-space: nowrap; overflow: hidden; }
+.r2-nome svg { flex: none; }
+.r2-ar .r2-nome span { font-weight: 650; }
+.r2-trilho { position: relative; height: 0.95rem; background: rgba(var(--tinta-rgb), 0.07); border-radius: 2px; overflow: hidden; }
+.r2-barra { position: absolute; left: 0; top: 0; bottom: 0; width: 0; min-width: 2px; }
+.r2-vlm .r2-barra { background: linear-gradient(180deg, #3550b8, var(--azul)); border-radius: 0 2px 2px 0; }
+.r2-ocr .r2-barra { background: linear-gradient(180deg, #cc6322, var(--laranja)); border-radius: 0 2px 2px 0; }
+.r2-num { text-align: right; font-size: clamp(0.84rem, 0.25vw + 0.78rem, 1rem); font-weight: 650; }
+.r2-vlm .r2-num { color: var(--azul-escuro); }
+.r2-ocr .r2-num { color: var(--laranja-escuro); }
+.r2-linha:hover .r2-trilho { background: rgba(var(--tinta-rgb), 0.12); }
+
+/* the gap between the classical pipelines and the recent engines on impulse noise */
+.r2-faixa { position: absolute; left: 0; right: 0; top: -3rem; bottom: 0; pointer-events: none; opacity: 0; --pista: calc(100% - var(--cn) - var(--cv) - 2 * var(--gap)); }
+.r2-banda {
+  position: absolute; top: 0; bottom: 0;
+  left: calc(var(--cn) + var(--gap) + var(--pista) * 0.702);
+  width: calc(var(--pista) * 0.194);
+  background: repeating-linear-gradient(135deg, rgba(var(--vermelho-rgb), 0.13) 0 5px, rgba(var(--vermelho-rgb), 0.04) 5px 10px);
+  border-left: 1.5px dashed rgba(var(--vermelho-rgb), 0.7); border-right: 1.5px dashed rgba(var(--vermelho-rgb), 0.7);
+}
+.r2-banda-a, .r2-banda-b { position: absolute; top: 0; display: grid; gap: 0.05em; font-size: clamp(0.76rem, 0.2vw + 0.7rem, 0.9rem); line-height: 1.15; color: var(--vermelho); white-space: nowrap; }
+.r2-faixa b { font-weight: 650; font-variant-numeric: lining-nums tabular-nums; }
+.r2-faixa i { color: var(--sepia); }
+.r2-banda-a { right: calc(100% - var(--cn) - var(--gap) - var(--pista) * 0.702 + 8px); text-align: right; }
+.r2-banda-b { left: calc(var(--cn) + var(--gap) + var(--pista) * 0.896 + 8px); }
+
+@media (max-width: 1100px) {
+  .r2-corpo { grid-template-columns: minmax(0, 1fr); }
+  .r2-pg-quadro { max-width: 15rem; margin: 0 auto; }
+}
+.cc-b-estreito .r2-corpo { grid-template-columns: minmax(0, 1fr); }
+.cc-b-estreito .r2-pg-quadro { max-width: 12rem; margin: 0 auto; }
+.cc-r2 .cc-vista.cc-b-estreito { --cn: 7.5rem; --cv: 2.3rem; --gap: 8px; }
+.cc-b-estreito .r2-nome { font-size: 0.8rem; gap: 0.3em; }
+.cc-b-estreito .r2-banda { top: 3rem; }
+.cc-b-estreito .r2-banda-a { right: auto; left: calc(var(--cn) + var(--gap)); text-align: left; }
+.cc-b-estreito .r2-banda-b { left: auto; right: 0; text-align: right; }

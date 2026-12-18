@@ -1,0 +1,76 @@
+/* Opening figure: four sheets, one thread per engine, the engine list with its reading panel, the three numbers. */
+.cc-abertura .cc-vista { padding: clamp(14px, 2vw, 30px) clamp(16px, 2.6vw, 44px) clamp(14px, 2vw, 28px); }
+
+.ab-corpo { display: grid; grid-template-columns: minmax(0, 1fr) clamp(13.5rem, 17vw, 17.5rem); gap: clamp(14px, 2.4vw, 40px); align-items: start; }
+.ab-quadro { position: relative; min-width: 0; }
+.ab-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ab-svg text { font-family: var(--serif); }
+.ab-esquema { position: absolute; right: 0; top: -4px; }
+
+.ab-nome { font-weight: 600; fill: var(--nanquim); }
+.ab-metrica { font-style: italic; fill: var(--sepia); }
+.ab-tick { fill: var(--sepia); font-variant-numeric: lining-nums tabular-nums; }
+.ab-eixo { stroke: rgba(var(--tinta-rgb), 0.6); stroke-width: 1.6; stroke-linecap: round; }
+.ab-eixo-m { stroke: rgba(var(--tinta-rgb), 0.35); stroke-width: 1.2; }
+
+.ab-seg { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.ab-ar .ab-seg { stroke-width: 3.6; }
+.ab-linha.sel .ab-seg { stroke-width: 3.2; }
+.ab-linha.sel .ab-mk { stroke: var(--nanquim); stroke-width: 1.4; }
+.ab-mk { pointer-events: none; stroke: var(--carta); stroke-width: 1; transform-box: fill-box; transform-origin: center; }
+.ab-ar .ab-mk { stroke: var(--nanquim); stroke-width: 1.6; }
+.ab-lin { transition: opacity 0.18s; }
+.ab-dedo { stroke: transparent; stroke-width: 18; stroke-linejoin: round; pointer-events: stroke; cursor: pointer; }
+.ab-val { font-weight: 650; font-variant-numeric: lining-nums tabular-nums; paint-order: stroke; stroke: var(--papel); stroke-width: 3.5px; stroke-linejoin: round; }
+.ab-fim-rot { font-variant-numeric: lining-nums tabular-nums; paint-order: stroke; stroke: var(--papel); stroke-width: 3.5px; stroke-linejoin: round; }
+
+/* the engine list and the reading panel */
+.ab-lado { display: grid; gap: clamp(10px, 1.4vw, 18px); min-width: 0; }
+.ab-leg h4 { margin: 0 0 0.35em; font-weight: 600; font-variant: small-caps; letter-spacing: 0.08em; font-size: 0.88rem; color: var(--sepia); }
+.ab-leg h4:not(:first-child) { margin-top: 0.9em; }
+.ab-leg ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.ab-leg-item {
+  display: flex; align-items: center; gap: 0.45em; width: 100%; text-align: left; padding: 0.22em 0.4em; font: inherit; font-size: 0.92rem; line-height: 1.2;
+  color: var(--nanquim); background: transparent; border: 1px solid transparent; border-radius: 3px; cursor: pointer;
+}
+.ab-leg-item:hover, .ab-leg-item.sel { background: rgba(var(--tinta-rgb), 0.07); border-color: var(--regua); }
+.ab-leg-ar span { font-weight: 650; }
+.ab-leg-mk { flex: none; }
+.ab-leitura { min-height: 6.2rem; padding: 0.7em 0.85em; border: 1px solid var(--regua); background: rgba(255, 251, 233, 0.55); border-radius: 3px; font-size: 0.92rem; line-height: 1.3; }
+.ab-vazia { margin: 0; color: var(--sepia); font-style: italic; }
+.ab-l-cab { margin: 0 0 0.5em; display: grid; gap: 0.05em; }
+.ab-l-cab b { font-size: 1.12rem; font-weight: 650; }
+.ab-l-cab span { color: var(--sepia); font-style: italic; font-size: 0.85rem; }
+.ab-l-grade { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3em 0.8em; }
+.ab-l-grade div { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4em; border-bottom: 1px dotted var(--regua); }
+.ab-l-grade dt { color: var(--sepia); font-size: 0.82rem; }
+.ab-l-grade dd { margin: 0; font-weight: 650; }
+
+/* the three numbers */
+.ab-numeros { list-style: none; margin: clamp(14px, 2vw, 26px) 0 0; padding: clamp(10px, 1.4vw, 18px) 0 0; border-top: 1px dashed var(--regua); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 40px); }
+.ab-n-linha { display: grid; grid-template-rows: auto 1fr; justify-items: start; gap: 0.35em; width: 100%; height: 100%; padding: 8px 10px 10px; text-align: left; color: var(--nanquim); line-height: 1.22; }
+.ab-n-num { display: inline-flex; align-items: baseline; gap: 0.18em; }
+.ab-n { display: inline-block; font-weight: 600; font-size: clamp(2.4rem, 2.8vw + 0.7rem, 4.8rem); line-height: 1; letter-spacing: -0.01em; }
+.ab-n-txt { font-size: clamp(0.95rem, 0.35vw + 0.85rem, 1.28rem); color: var(--nanquim); max-width: 24em; }
+.ab-n1 { color: var(--nanquim); }
+.ab-n2 { color: var(--verde-escuro); }
+.ab-n3 { color: var(--laranja-escuro); }
+
+@media (max-width: 760px) {
+  .ab-numeros { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ab-n-linha { grid-template-columns: minmax(0, 7.2rem) minmax(0, 1fr); grid-template-rows: none; align-items: center; column-gap: 12px; padding: 8px 6px; }
+  .ab-numeros li + li { border-top: 1px dashed var(--regua); }
+  .ab-n { font-size: 2.4rem; }
+}
+
+/* middle width: the drawing keeps its full width, the list and the reading panel go side by side under it */
+.cc-b-medio .ab-corpo { grid-template-columns: minmax(0, 1fr); }
+.cc-b-medio .ab-lado { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+.cc-b-medio .ab-leg ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+.cc-b-medio .ab-esquema { top: -8px; }
+
+/* narrow figure: the list goes under the drawing */
+.cc-b-estreito .ab-corpo { grid-template-columns: minmax(0, 1fr); }
+.cc-b-estreito .ab-leg ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cc-b-estreito .ab-quadro { padding-bottom: 30px; }
+.cc-b-estreito .ab-esquema { top: auto; bottom: 0; }
