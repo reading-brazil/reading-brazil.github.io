@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.492
+Reading Brazil: A Local Cost-versus-Accuracy
+
+00:00:03.492 --> 00:00:07.124
+Benchmark of Open OCR Engines on Brazilian Documents
+
+00:00:08.144 --> 00:00:11.899
+Brazilian institutions often cannot send documents to the cloud,
+
+00:00:11.943 --> 00:00:13.627
+because of the data protection law.
+
+00:00:13.731 --> 00:00:15.815
+No published benchmark says which open engine
+
+00:00:15.815 --> 00:00:18.662
+reads well on its own machine, at the lowest cost.
+
+00:00:19.422 --> 00:00:22.878
+We tested 14 open engines: eight vision-language models,
+
+00:00:22.878 --> 00:00:27.429
+which read the whole page, and six OCR engines, which turn an image into text.
+
+00:00:27.534 --> 00:00:30.015
+Four document types, one consumer machine.
+
+00:00:30.772 --> 00:00:32.676
+No class of engine wins outright.
+
+00:00:32.781 --> 00:00:36.327
+Only two hold up on all four document types: Surya,
+
+00:00:36.494 --> 00:00:41.229
+an OCR engine, and Qwen2.5-VL, a vision-language model.
+
+00:00:41.978 --> 00:00:45.561
+On identity photos, old engines and recent ones part ways.
+
+00:00:45.666 --> 00:00:49.347
+Surya recovers fields at a rate of 0.921,
+
+00:00:49.452 --> 00:00:53.146
+on a scale from 0 to 1, more than any vision-language model.
+
+00:00:53.252 --> 00:00:57.215
+Tesseract, the fastest, reaches only 0.24.
+
+00:00:57.960 --> 00:01:00.803
+On degraded scans, what separates the engines most
+
+00:01:00.803 --> 00:01:03.896
+is salt-and-pepper noise, black and white specks.
+
+00:01:04.001 --> 00:01:07.412
+On similarity to the correct text, from 0 to 100,
+
+00:01:07.591 --> 00:01:14.300
+every classical engine stays at 70.2 or below, and every recent one at 89.6 or above.
+
+00:01:15.070 --> 00:01:18.898
+We rebuilt the forms gold, the correct answers, from the images.
+
+00:01:19.003 --> 00:01:25.258
+Two annotators each checked 250 of 1,428 fields, and neither found an error.
+
+00:01:26.012 --> 00:01:32.463
+In practice, the choice follows the document type: forms and clean text call for a light engine; identity,
+
+00:01:32.495 --> 00:01:36.053
+a modern engine; bad scans, a strong model or Surya.

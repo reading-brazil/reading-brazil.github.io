@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.598 --> 00:00:05.117
+Reading Brazil: custo local contra acerto de motores de OCR abertos,
+
+00:00:05.117 --> 00:00:06.737
+em documentos brasileiros.
+
+00:00:08.214 --> 00:00:10.063
+Pela lei de proteção de dados,
+
+00:00:10.113 --> 00:00:13.645
+instituições brasileiras muitas vezes não podem usar a nuvem.
+
+00:00:14.222 --> 00:00:18.931
+Nenhum teste diz qual motor aberto lê bem, em máquina própria, ao menor custo.
+
+00:00:20.164 --> 00:00:24.515
+Testamos 14 motores abertos: oito modelos de visão e linguagem,
+
+00:00:24.515 --> 00:00:29.645
+que leem a página, e seis motores de OCR, que transformam imagem em texto.
+
+00:00:30.222 --> 00:00:33.489
+São quatro tipos de documento, numa máquina comum.
+
+00:00:34.730 --> 00:00:36.735
+Nenhuma classe vence sozinha.
+
+00:00:37.312 --> 00:00:41.469
+Só dois motores se sustentam nos quatro tipos de documento: o Surya,
+
+00:00:41.495 --> 00:00:46.889
+motor de OCR, e o Qwen2.5-VL, modelo de visão e linguagem.
+
+00:00:48.120 --> 00:00:52.252
+Nas fotos de identidade, motores antigos e recentes se separam.
+
+00:00:52.830 --> 00:00:57.000
+O Surya tem uma taxa de 0,921 de campos recuperados,
+
+00:00:57.000 --> 00:01:01.109
+numa escala de 0 a 1, mais que qualquer modelo de visão e linguagem.
+
+00:01:01.688 --> 00:01:05.603
+O Tesseract, o mais rápido, tem só 0,24.
+
+00:01:06.838 --> 00:01:08.903
+Nas digitalizações degradadas,
+
+00:01:08.953 --> 00:01:13.735
+o que mais separa os motores é o ruído de sal e pimenta, pontos pretos e brancos.
+
+00:01:14.312 --> 00:01:17.329
+Na semelhança com o texto certo, de 0 a 100,
+
+00:01:17.329 --> 00:01:24.118
+todo motor clássico fica em 70,2 ou menos, e todo recente, em 89,6 ou mais.
+
+00:01:25.364 --> 00:01:29.076
+Reconstruímos o gabarito dos formulários a partir das imagens.
+
+00:01:29.653 --> 00:01:36.225
+Dois anotadores conferiram 250 de 1.428 campos, cada um, sem achar erro.
+
+00:01:37.458 --> 00:01:44.225
+Na prática, a escolha segue o tipo de documento: formulários e texto limpo pedem um motor leve; identidade,
+
+00:01:44.225 --> 00:01:49.019
+um motor moderno; digitalização ruim, um modelo forte ou o motor Surya.

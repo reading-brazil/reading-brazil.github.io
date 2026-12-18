@@ -6,7 +6,7 @@ window.TEXTOS = {
   pt: {
     'pular': 'Pular para o conteúdo',
     'nav-rotulo': 'Seções', 'nav-inicio': 'Início', 'nav-resumo': 'Resumo', 'nav-resultados': 'Resultados', 'nav-video': 'Vídeo', 'nav-citar': 'BibTeX',
-    'botao-video': 'Vídeo', 'video-titulo': 'O artigo em um minuto.',
+    'botao-video': 'Vídeo', 'video-titulo': 'O artigo em dois minutos.',
     'linguas-rotulo': 'Idioma', 'autores-rotulo': 'Autores',
     'botao-artigo': 'Artigo', 'botao-codigo': 'Código',
     'sobretitulo': 'ENIAC 2026, Trilha de Graduação',
@@ -31,7 +31,7 @@ window.TEXTOS = {
   es: {
     'pular': 'Saltar al contenido',
     'nav-rotulo': 'Secciones', 'nav-inicio': 'Inicio', 'nav-resumo': 'Resumen', 'nav-resultados': 'Resultados', 'nav-video': 'Video', 'nav-citar': 'BibTeX',
-    'botao-video': 'Video', 'video-titulo': 'El artículo en un minuto.',
+    'botao-video': 'Video', 'video-titulo': 'El artículo en dos minutos.',
     'linguas-rotulo': 'Idioma', 'autores-rotulo': 'Autores',
     'botao-artigo': 'Artículo', 'botao-codigo': 'Código',
     'sobretitulo': 'ENIAC 2026, Pista de Pregrado',

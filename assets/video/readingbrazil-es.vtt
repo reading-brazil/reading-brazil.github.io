@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.598 --> 00:00:05.250
+Reading Brazil: costo local contra exactitud de motores de OCR abiertos,
+
+00:00:05.250 --> 00:00:07.002
+en documentos brasileños.
+
+00:00:08.478 --> 00:00:12.971
+Las instituciones brasileñas muchas veces no pueden enviar documentos a la nube,
+
+00:00:12.973 --> 00:00:14.966
+por la ley de protección de datos.
+
+00:00:15.543 --> 00:00:18.620
+Ninguna prueba publicada dice qué motor abierto lee bien,
+
+00:00:18.620 --> 00:00:20.938
+en máquina propia, al menor costo.
+
+00:00:22.180 --> 00:00:26.300
+Probamos 14 motores abiertos: ocho modelos de visión y lenguaje,
+
+00:00:26.315 --> 00:00:32.034
+que leen la página entera, y seis motores de OCR, que convierten la imagen en texto.
+
+00:00:32.611 --> 00:00:35.734
+Cuatro tipos de documento, una máquina de consumo.
+
+00:00:36.962 --> 00:00:39.039
+Ninguna clase gana por sí sola.
+
+00:00:39.616 --> 00:00:43.052
+Solo dos motores se sostienen en los cuatro tipos de documento:
+
+00:00:43.066 --> 00:00:49.145
+Surya, motor de OCR, y Qwen2.5-VL, modelo de visión y lenguaje.
+
+00:00:50.376 --> 00:00:54.833
+En las fotos de identidad, los motores antiguos y los recientes se separan.
+
+00:00:55.410 --> 00:01:01.069
+Surya recupera campos a una tasa de 0,921, en una escala de 0 a 1,
+
+00:01:01.131 --> 00:01:03.605
+más que cualquier modelo de visión y lenguaje.
+
+00:01:04.184 --> 00:01:08.424
+Tesseract, el más rápido, llega a solo 0,24.
+
+00:01:09.670 --> 00:01:12.939
+En los escaneos degradados, lo que más separa a los motores
+
+00:01:12.939 --> 00:01:16.350
+es el ruido de sal y pimienta, puntos negros y blancos.
+
+00:01:16.928 --> 00:01:20.219
+En la similitud con el texto correcto, de 0 a 100,
+
+00:01:20.257 --> 00:01:26.998
+todo motor clásico se queda en 70,2 o menos, y todo reciente, en 89,6 o más.
+
+00:01:28.244 --> 00:01:30.864
+Reconstruimos la referencia de los formularios,
+
+00:01:30.864 --> 00:01:34.083
+las respuestas correctas, a partir de las imágenes.
+
+00:01:34.660 --> 00:01:41.714
+Dos anotadores revisaron, cada uno, 250 de 1.428 campos, sin encontrar error.
+
+00:01:42.954 --> 00:01:50.127
+En la práctica, la elección sigue el tipo de documento: formularios y texto limpio piden un motor ligero; identidad,
+
+00:01:50.142 --> 00:01:54.130
+un motor moderno; escaneos malos, un modelo fuerte o Surya.
